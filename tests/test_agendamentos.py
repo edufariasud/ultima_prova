@@ -84,6 +84,15 @@ def test_atualizar_status_invalido(client, agendamento_existente):
     )
     assert response.status_code == 422
 
+# 7b. Atualizar status de agendamento inexistente — deve retornar 404
+def test_atualizar_status_inexistente(client):
+    response = client.patch(
+        "/agendamentos/9999/status",
+        json={"status": "realizado"}
+    )
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Agendamento não encontrado"
+
 # 8. Deletar agendamento — deve retornar 204
 def test_deletar_agendamento_sucesso(client, agendamento_existente):
     response = client.delete(f"/agendamentos/{agendamento_existente.id}")
@@ -111,8 +120,8 @@ def test_deletar_inexistente(client):
         {"paciente": "", "medico": "Dr. João", "data_hora": "2026-07-01T10:00:00", "especialidade": "Cardiologia", "status": "agendado"},
         # Paciente com nome vazio (apenas espaços)
         {"paciente": "   ", "medico": "Dr. João", "data_hora": "2026-07-01T10:00:00", "especialidade": "Cardiologia", "status": "agendado"},
-        # Médico com nome vazio (string vazia)
-        {"paciente": "Maria Silva", "medico": "", "data_hora": "2026-07-01T10:00:00", "especialidade": "Cardiologia", "status": "agendado"},
+        # Médico com nome vazio (apenas espaços)
+        {"paciente": "Maria Silva", "medico": "   ", "data_hora": "2026-07-01T10:00:00", "especialidade": "Cardiologia", "status": "agendado"},
         # Especialidade vazia
         {"paciente": "Maria Silva", "medico": "Dr. João", "data_hora": "2026-07-01T10:00:00", "especialidade": "   ", "status": "agendado"},
         # Status inválido
