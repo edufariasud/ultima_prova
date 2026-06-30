@@ -19,7 +19,7 @@ Base = declarative_base()
 class Agendamento(Base):
     __tablename__ = "agendamentos"
 
-    id = Column(Integer, primary key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True)
     paciente = Column(String, nullable=False)
     medico = Column(String, nullable=False)
     data_hora = Column(DateTime, nullable=False)
